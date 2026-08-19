@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tecnam P2006T Full Question Bank (1-132)</title>
+  <style>
+    :root {
+      --bg-primary: #0a0f1d;
+      --bg-card: #131c31;
+      --bg-card-hover: #1c2a4a;
+      --accent: #2563eb;
+      --accent-glow: #3b82f6;
+      --accent-gold: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #233358;
+      --correct-bg: rgba(16, 185, 129, 0.18);
+      --correct-border: #10b981;
+      --correct-text: #34d399;
+      --wrong-bg: rgba(239, 68, 68, 0.18);
+      --wrong-border: #ef4444;
+      --wrong-text: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg-primary); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+
+    header {
+      background: linear-gradient(135deg, #090e1a 0%, #1e293b 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      background: var(--accent);
+      color: white;
+      font-size: 1.4rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(37, 99, 235, 0.6);
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; }
+    .brand p { font-size: 0.78rem; color: var(--accent-gold); font-weight: 600; }
+
+    .header-stats { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .stat-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-badge span.val { font-weight: bold; color: var(--accent-glow); }
+
+    .container {
+      max-width: 1250px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.5rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    aside {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      height: fit-content;
+    }
+
+    .control-group h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .btn-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .btn {
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { background: var(--accent); border-color: var(--accent-glow); color: white; }
+    .btn.active { background: var(--accent); border-color: var(--accent-glow); color: white; box-shadow: 0 0 12px rgba(37, 99, 235, 0.5); }
+
+    .search-input {
+      width: 100%;
+      background: #090e1a;
+      border: 1px solid var(--border-color);
+      color: white;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 8px rgba(37, 99, 235, 0.4); }
+
+    .question-matrix {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .matrix-btn {
+      background: #090e1a;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 6px 0;
+      text-align: center;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .matrix-btn:hover { background: var(--accent); color: white; }
+    .matrix-btn.correct { background: var(--correct-border); color: white; border-color: var(--correct-border); }
+    .matrix-btn.wrong { background: var(--wrong-border); color: white; border-color: var(--wrong-border); }
+    .matrix-btn.flagged { border: 2px solid var(--accent-gold); }
+
+    main { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .progress-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-header { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); }
+    .progress-bar-bg { background: #090e1a; height: 8px; border-radius: 4px; overflow: hidden; }
+    .progress-bar-fill { background: linear-gradient(90deg, var(--accent), #10b981); height: 100%; width: 0%; transition: width 0.3s ease; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.75rem;
+    }
+
+    .q-badge {
+      background: rgba(37, 99, 235, 0.2);
+      color: var(--accent-glow);
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .q-category { font-size: 0.8rem; color: var(--text-muted); margin-left: 10px; }
+
+    .flag-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .flag-btn.active { color: var(--accent-gold); border-color: var(--accent-gold); background: rgba(245, 158, 11, 0.15); }
+
+    .q-text { font-size: 1.18rem; font-weight: 600; line-height: 1.5; margin-bottom: 1.5rem; color: #ffffff; }
+
+    .options-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .option-btn {
+      background: #0d1527;
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .option-btn:hover:not(.disabled) { background: var(--bg-card-hover); border-color: var(--accent-glow); transform: translateX(4px); }
+    .option-btn .opt-prefix {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-glow);
+      min-width: 28px;
+      text-align: center;
+    }
+    .option-btn.correct { background: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; }
+    .option-btn.wrong { background: var(--wrong-bg) !important; border-color: var(--wrong-border) !important; color: var(--wrong-text) !important; }
+    .option-btn.disabled { cursor: default; }
+
+    .explanation-box { margin-top: 1.5rem; padding: 1.2rem; border-radius: 10px; display: none; animation: fadeIn 0.3s ease; }
+    .explanation-box.show { display: block; }
+    .explanation-box.correct { background: var(--correct-bg); border: 1px solid var(--correct-border); }
+    .explanation-box.wrong { background: var(--wrong-bg); border: 1px solid var(--wrong-border); }
+
+    .exp-title { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 0.5rem; }
+    .explanation-box.correct .exp-title { color: var(--correct-text); }
+    .explanation-box.wrong .exp-title { color: var(--wrong-text); }
+    .exp-content { font-size: 0.95rem; line-height: 1.6; color: #e2e8f0; }
+
+    .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+    .nav-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover:not(:disabled) { background: var(--accent-glow); box-shadow: 0 0 12px rgba(59, 130, 246, 0.6); }
+    .nav-btn:disabled { background: #1e293b; color: var(--text-muted); cursor: not-allowed; }
+
+    .reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .reset-btn:hover { background: rgba(239, 68, 68, 0.15); border-color: var(--wrong-border); color: var(--wrong-text); }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+      .question-matrix { grid-template-columns: repeat(8, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">✈️</div>
+      <div>
+        <h1>Tecnam P2006T Exam Portal</h1>
+        <p>Complete DGCA Question Bank (132 Questions)</p>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-badge">Total: <span class="val" id="totalCount">132</span></div>
+      <div class="stat-badge">Answered: <span class="val" id="answeredCount">0</span></div>
+      <div class="stat-badge">Score: <span class="val" id="scoreCount">0%</span></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside>
+      <div class="control-group">
+        <h3>🔍 Search & Filter</h3>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by topic, V-speed, etc...">
+      </div>
+
+      <div class="control-group">
+        <h3>📂 Question Categories</h3>
+        <div class="btn-group">
+          <button class="btn active" onclick="filterCategory('All')">All Questions <span>132</span></button>
+          <button class="btn" onclick="filterCategory('V-Speeds')">V-Speeds & Limitations <span>⚡</span></button>
+          <button class="btn" onclick="filterCategory('Engine')">Engine & Propeller <span>⚙️</span></button>
+          <button class="btn" onclick="filterCategory('Airframe')">Airframe & Controls <span>🛩️</span></button>
+          <button class="btn" onclick="filterCategory('Systems')">Systems (Fuel/Elec/Hyd) <span>🔋</span></button>
+          <button class="btn" onclick="filterCategory('Emergencies')">Emergency Procedures <span>🚨</span></button>
+          <button class="btn" onclick="filterCategory('Flagged')">Bookmarked / Flagged <span>⭐</span></button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h3>🎯 Question Matrix (1 - 132)</h3>
+        <div class="question-matrix" id="questionMatrix"></div>
+      </div>
+
+      <button class="reset-btn" onclick="resetAllProgress()">🔄 Reset All Progress</button>
+    </aside>
+
+    <main>
+      <div class="progress-wrapper">
+        <div class="progress-header">
+          <span id="progressText">Question 1 of 132</span>
+          <span id="correctWrongText">Correct: 0 | Incorrect: 0</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="card" id="quizCard">
+        <div class="card-top">
+          <div>
+            <span class="q-badge" id="qNumber">Question #1</span>
+            <span class="q-category" id="qCategory">Airframe</span>
+          </div>
+          <button class="flag-btn" id="flagBtn" onclick="toggleFlag()">☆ Bookmark</button>
+        </div>
+
+        <div class="q-text" id="qStem">Loading question...</div>
+
+        <div class="options-list" id="optionsContainer"></div>
+
+        <div class="explanation-box" id="explanationBox">
+          <div class="exp-title" id="expTitle">
+            <span id="expIcon">✓</span> <span id="expStatusText">Correct!</span>
+          </div>
+          <div class="exp-content" id="expContent"></div>
+        </div>
+
+        <div class="card-footer">
+          <button class="nav-btn" id="prevBtn" onclick="prevQuestion()">← Previous</button>
+          <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">Next →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const questions = [
+      { id: 1, category: "Airframe", stem: "What is the Wing span of the Tecnam P2006T?", options: ["35.2 feet", "37.4 feet", "39.1 feet", "41.0 feet"], correctIndex: 1, explanation: "Wing span is exactly 37.4 feet (11.40 m)." },
+      { id: 2, category: "Airframe", stem: "What is the Wing surface area?", options: ["142.5 sq ft", "150.0 sq ft", "158.9 sq ft", "165.2 sq ft"], correctIndex: 2, explanation: "Wing surface area is 158.9 sq ft (14.76 m²)." },
+      { id: 3, category: "Airframe", stem: "What is the Dihedral angle?", options: ["1°", "2.5°", "3°", "0°"], correctIndex: 0, explanation: "Wing dihedral is 1°." },
+      { id: 4, category: "Airframe", stem: "What is the Aspect ratio of the wing?", options: ["7.50", "8.25", "8.80", "9.10"], correctIndex: 2, explanation: "Aspect ratio is 8.80." },
+      { id: 5, category: "Airframe", stem: "What is the Main landing gear track width?", options: ["1.8 m", "2.0 m", "2.4 m", "2.8 m"], correctIndex: 1, explanation: "Main landing gear track is 2.0 m." },
+      { id: 6, category: "Airframe", stem: "What are the Aileron travel limits?", options: ["Up 20° Down 17°", "Up 17° Down 20°", "Up 26° Down 26°", "Up 4° Down 15°"], correctIndex: 0, explanation: "Aileron travel limit is Up 20° and Down 17°." },
+      { id: 7, category: "Airframe", stem: "What are the Stabilator travel limits?", options: ["Up 20° Down 17°", "Up 4° Down 15°", "Up 15° Down 4°", "Up 26° Down 26°"], correctIndex: 1, explanation: "Stabilator travel limit is Up 4° and Down 15°." },
+      { id: 8, category: "Airframe", stem: "What are the Rudder travel limits?", options: ["RH 20° LH 20°", "RH 26° LH 26°", "RH 30° LH 30°", "RH 15° LH 15°"], correctIndex: 1, explanation: "Rudder travel limit is RH 26° and LH 26°." },
+      { id: 9, category: "Airframe", stem: "What are the Flaps travel limits?", options: ["0° to 30°", "0° to 35°", "0°; 40°", "10° to 40°"], correctIndex: 2, explanation: "Flaps travel limit is 0° (retracted) and 40° (full)." },
+      { id: 10, category: "Engine", stem: "What is the Engine model installed in the Tecnam P2006T?", options: ["Rotax 912 UL", "Rotax 912 ULS", "912 S3", "Rotax 914 F"], correctIndex: 2, explanation: "Engine model is 912 S3." },
+      { id: 11, category: "Engine", stem: "Which best describes the Engine type?", options: ["6 cylinder inline, turbocharged", "4 cylinders horizontally opposed with 1352 cc of overall displacement , liquid cooled cylinder heads, ram air cooled cylinders, two carburetors, integrated reduction gear box with torsional shock absorber and overload clutch", "4 cylinders horizontally opposed, fuel injected, air cooled", "2 stroke twin cylinder"], correctIndex: 1, explanation: "4 cylinders horizontally opposed with 1352 cc displacement, liquid cooled heads, ram air cooled cylinders, two carburetors, reduction gear box with torsional shock absorber and overload clutch." },
+      { id: 12, category: "Engine", stem: "What is the Max Power (at declared rpm)?", options: ["73.5kW (98.6hp)@ 5800 rpm – 5 min max / 69.0 kW (92.5hp) @ 5500 rpm (continuous)", "80.0 kW @ 6000 rpm", "69.0 kW @ 5800 rpm continuous", "100 kW @ 5800 rpm"], correctIndex: 0, explanation: "73.5kW (98.6hp) @ 5800 rpm (5 min max) and 69.0 kW (92.5hp) @ 5500 rpm (continuous)." },
+      { id: 13, category: "Engine", stem: "Who is the Propeller manufacturer?", options: ["Hartzell", "Sensenich", "MT Propeller", "McCauley"], correctIndex: 2, explanation: "Propeller manufacturer is MT Propeller." },
+      { id: 14, category: "Engine", stem: "What is the Propeller blade construction?", options: ["3 aluminum blades", "2 wood/ composite blades – aluminum hub", "2 carbon fiber blades", "4 wood blades"], correctIndex: 1, explanation: "Propeller blade: 2 wood/ composite blades – aluminum hub." },
+      { id: 15, category: "Engine", stem: "What is the Propeller diameter?", options: ["1780 mm (no reduction allowed)", "1650 mm (reduction allowed)", "1820 mm (no reduction allowed)", "1700 mm"], correctIndex: 0, explanation: "Propeller diameter is 1780 mm (no reduction allowed)." },
+      { id: 16, category: "Engine", stem: "What is the Propeller type?", options: ["Fixed pitch", "Variable pitch- hydraulically controlled", "Electrically controlled", "Manual pitch"], correctIndex: 1, explanation: "Propeller type is Variable pitch- hydraulically controlled." },
+      { id: 17, category: "Systems", stem: "Approved fuel types are:", options: ["MOGAS ASTM D4814", "MOGAS EN 228 Super/ Superplus (min. RON 95)", "AVGAS 100 LL (ASTM D910)", "All of the above"], correctIndex: 3, explanation: "Approved fuel types: MOGAS ASTM D4814, MOGAS EN 228 Super/Superplus (min. RON 95), and AVGAS 100 LL (ASTM D910)." },
+      { id: 18, category: "Systems", stem: "What is the Fuel tank arrangement?", options: ["One central fuselage tank", "Two integrated tanks (one in each wing) fitted with drainable sump and drain valve", "Tip tanks only", "Wet wing without sumps"], correctIndex: 1, explanation: "Two integrated tanks (one in each wing) fitted with drainable sump and drain valve." },
+      { id: 19, category: "Systems", stem: "What is the Tanks overall capacity?", options: ["180 litres", "200 litres (52.8 US gallons)", "220 litres", "250 litres"], correctIndex: 1, explanation: "Tanks overall capacity is 200 litres (52.8 US gallons)." },
+      { id: 20, category: "Systems", stem: "What is the Overall usable fuel?", options: ["194.4 litres (51.35 US gallons)", "188.0 litres", "190.0 litres", "200.0 litres"], correctIndex: 0, explanation: "Overall usable fuel is 194.4 litres (51.35 US gallons)." },
+      { id: 21, category: "Systems", stem: "What is the Overall unusable fuel?", options: ["2.0 litres", "4.2 litres", "5.6 litres (1.48 US gallons)", "8.0 litres"], correctIndex: 2, explanation: "Overall unusable fuel is 5.6 litres (1.48 US gallons)." },
+      { id: 22, category: "Engine", stem: "What Lubrication system is used?", options: ["Wet sump splash", "Forced type with external reservoir", "Two stroke mix", "Total loss"], correctIndex: 1, explanation: "Lubrication system: Forced type with external reservoir." },
+      { id: 23, category: "Engine", stem: "What Oil specification is required?", options: ["API SC or higher", "API SF", "Use only oil with API classification SG or higher", "API CC"], correctIndex: 2, explanation: "Use only oil with API classification SG or higher." },
+      { id: 24, category: "Engine", stem: "What is the Oil capacity per tank?", options: ["Max 4.0 L – min 3.0 L", "Max 3.0 litres – min 2.0 liters (per tank)", "Max 2.5 L – min 1.5 L", "Max 5.0 L"], correctIndex: 1, explanation: "Oil capacity: Max 3.0 litres – min 2.0 liters (per tank)." },
+      { id: 25, category: "Engine", stem: "What is the Cooling system configuration?", options: ["All air cooled", "Ram air cooled cylinder, liquid cooled cylinder heads (closed and pressurized circuit)", "Liquid cooled cylinders only", "Oil cooled only"], correctIndex: 1, explanation: "Ram air cooled cylinder, liquid cooled cylinder heads (closed and pressurized circuit)." },
+      { id: 26, category: "Engine", stem: "What Coolant liquid is required?", options: ["Pure water only", "Certified for water/ coolant mixture", "Hydraulic fluid", "Methanol"], correctIndex: 1, explanation: "Coolant liquid is Certified for water/ coolant mixture." },
+      { id: 27, category: "Limitations", stem: "Take-Off Run (TOR) is defined as:", options: ["Distance to 15m obstacle", "is the take off distance measured from actual start to wheel lift off point", "Ground roll + 20%", "Distance to gear retraction"], correctIndex: 1, explanation: "TOR is the take off distance measured from actual start to wheel lift off point." },
+      { id: 28, category: "Limitations", stem: "Take-Off Distance (TOD) is defined as:", options: ["is the takeoff distance measured from start to 15m obstacle clearing", "Distance to wheel lift off point", "Accelerate-stop distance", "Runway length required"], correctIndex: 0, explanation: "TOD is the takeoff distance measured from start to 15m obstacle clearing." },
+      { id: 29, category: "Airframe", stem: "What is the Datum?", options: ["Leading edge of wing root", "Reference Datum is an imaginary vertical plane from which all horizontal distances are measured for balance purposes.", "Empty CG location", "Propeller spinner tip"], correctIndex: 1, explanation: "Reference Datum is an imaginary vertical plane from which all horizontal distances are measured for balance purposes." },
+      { id: 30, category: "V-Speeds", stem: "What is the VNE speed?", options: ["138 KIAS", "150 KIAS", "171 KIAS", "185 KIAS"], correctIndex: 2, explanation: "VNE is 171 KIAS." },
+      { id: 31, category: "V-Speeds", stem: "What is the VA speed?", options: ["93 KIAS", "122 KIAS", "138 KIAS", "84 KIAS"], correctIndex: 1, explanation: "VA is 122 KIAS." },
+      { id: 32, category: "V-Speeds", stem: "What is the VLE speed?", options: ["62 KIAS", "84 KIAS", "93 KIAS", "118 KIAS"], correctIndex: 2, explanation: "VLE is 93 KIAS." },
+      { id: 33, category: "V-Speeds", stem: "What is the VLO speed?", options: ["93 KIAS", "118 KIAS", "84 KIAS", "70 KIAS"], correctIndex: 0, explanation: "VLO is 93 KIAS." },
+      { id: 34, category: "V-Speeds", stem: "What is the VFE speed?", options: ["70 KIAS", "84 KIAS", "93 KIAS", "122 KIAS"], correctIndex: 2, explanation: "VFE is 93 KIAS." },
+      { id: 35, category: "V-Speeds", stem: "What is the VMC speed?", options: ["50 KIAS", "62 KIAS", "70 KIAS", "84 KIAS"], correctIndex: 1, explanation: "VMC is 62 KIAS." },
+      { id: 36, category: "V-Speeds", stem: "What speed does the lower Red line on ASI indicate?", options: ["VSO (45 KIAS)", "62 KIAS", "VSSE (70 KIAS)", "VYSE (84 KIAS)"], correctIndex: 1, explanation: "Red line on ASI (lower) is 62 KIAS (VMC)." },
+      { id: 37, category: "V-Speeds", stem: "What speed does the Blue line on ASI indicate?", options: ["Best AOC", "84 KIAS", "VFE (93 KIAS)", "Cruise speed"], correctIndex: 1, explanation: "Blue line on ASI is 84 KIAS (VYSE - Best Rate of Climb OEI)." },
+      { id: 38, category: "V-Speeds", stem: "What airspeed range is the Yellow band on ASI?", options: ["93-138 KIAS", "138-171 KIAS", "122-167 KIAS", "150-180 KIAS"], correctIndex: 1, explanation: "Yellow band on ASI is 138-171 KIAS." },
+      { id: 39, category: "V-Speeds", stem: "What speed does the upper Red line on ASI indicate?", options: ["138 KIAS", "167 KIAS", "171 KIAS", "185 KIAS"], correctIndex: 2, explanation: "Upper Red line on ASI is 171 KIAS (VNE)." },
+      { id: 40, category: "Engine", stem: "RPM on tachometer displays:", options: ["crankshaft rpm", "propeller rpm", "turbo rpm", "generator rpm"], correctIndex: 1, explanation: "RPM on tachometer displays propeller rpm." },
+      { id: 41, category: "Engine", stem: "What is the Maximum prop rpm?", options: ["2200", "2388", "2500", "5800"], correctIndex: 1, explanation: "Maximum prop rpm is 2388." },
+      { id: 42, category: "Engine", stem: "What is the Max CHT?", options: ["110°C", "120°C", "135°C", "150°C"], correctIndex: 2, explanation: "Max CHT is 135°C." },
+      { id: 43, category: "Engine", stem: "What are the Oil pressure limits?", options: [
+        "Minimum 0.8 bar / 12 psi | Normal 2-5 Bar / 29-73 psi | Maximum 7 Bar / 102 psi",
+        "Minimum 1.5 bar | Normal 3-6 Bar | Maximum 8 Bar",
+        "Minimum 0.5 bar | Normal 1.5-4 Bar | Maximum 6 Bar",
+        "Minimum 2.0 bar | Normal 4-6 Bar | Maximum 10 Bar"
+      ], correctIndex: 0, explanation: "Oil pressure: Minimum 0.8 bar / 12 psi, Normal 2-5 Bar / 29-73 psi, Maximum 7 Bar / 102 psi." },
+      { id: 44, category: "Engine", stem: "Engine starting allowable temperature range is:", options: ["-10°C to +40°C", "-25°C to +50°C", "-35°C to +45°C", "0°C to +60°C"], correctIndex: 1, explanation: "Engine starting allowable temperature range is -25°C to +50°C." },
+      { id: 45, category: "Engine", stem: "In event of cold starting operation, what maximum oil pressure is permitted for a short period?", options: ["5 bar", "6 bar", "7 bar", "8.5 bar"], correctIndex: 2, explanation: "In event of cold starting operation, it is permitted a maximum oil pressure of 7 bar for a short period." },
+      { id: 46, category: "Engine", stem: "The Governor is:", options: ["Electric", "Hydraulically controlled (oil pressure to reduce the pitch)", "Centrifugal only", "Manual"], correctIndex: 1, explanation: "Governor is Hydraulically controlled (oil pressure to reduce the pitch)." },
+      { id: 47, category: "Limitations", stem: "What is the Maximum operating altitude rule?", options: [
+        "10000 ft MSL",
+        "Maximum operating altitude is 14000 ft (4260m) MSL. At altitudes above 12500 ft up to and including 14000 ft, flight must be limited to 30 minutes, unless the required minimum flight crew is provided with and uses supplemental oxygen for that part of the flight at those altitudes that is of more than 30 minutes duration.",
+        "18000 ft MSL",
+        "12500 ft MSL"
+      ], correctIndex: 1, explanation: "Max operating altitude is 14000 ft MSL with 30 min limit between 12500 ft and 14000 ft without oxygen." },
+      { id: 48, category: "Limitations", stem: "Regarding flight in icing condition:", options: ["Permitted with boots", "Flight in expected and/or known icing condition is forbidden.", "Permitted in light icing", "Permitted up to 5000 ft"], correctIndex: 1, explanation: "Flight in expected and/or known icing condition is forbidden." },
+      { id: 49, category: "Systems", stem: "What are the Fuel pressure limits?", options: ["Min 1.0 psi / Max 3.5 psi", "Minimum 2.2 psi / Maximum 5.8 psi", "Min 5.0 psi / Max 10.0 psi", "Min 12 psi / Max 25 psi"], correctIndex: 1, explanation: "Fuel pressure: Minimum 2.2 psi, Maximum 5.8 psi." },
+      { id: 50, category: "Systems", stem: "Voltmeter Green arc is:", options: ["10-12 V", "12-14 V", "14-16 V", "24-28 V"], correctIndex: 1, explanation: "Voltmeter Green arc is 12-14 V." },
+      { id: 51, category: "Limitations", stem: "Maximum takeoff weight is:", options: ["1180 kg", "1200 kg", "1230 kg", "1300 kg"], correctIndex: 2, explanation: "Maximum takeoff weight is 1230 kg." },
+      { id: 52, category: "Limitations", stem: "Aerobatic maneuvers include:", options: ["Spin", "Turn more than 60°", "Stall with one engine inoperative", "All of the above"], correctIndex: 3, explanation: "All of the above are aerobatic maneuvers and are prohibited." },
+      { id: 53, category: "Limitations", stem: "Maneuver load factor limits are:", options: ["+3.8g and -1.78g", "+4.4g and -2.0g", "+3.0g and -1.0g", "+2.5g and -1.5g"], correctIndex: 0, explanation: "Maneuver load factor limits are: +3.8g and -1.78g." },
+      { id: 54, category: "Limitations", stem: "What is the maximum number of occupants and minimum crew?", options: [
+        "4 people (including pilot) / Minimum crew: 1 pilot",
+        "6 people / 2 pilots",
+        "2 people / 1 pilot",
+        "5 people / 2 pilots"
+      ], correctIndex: 0, explanation: "Maximum number of occupants: 4 people (including pilot); Minimum crew: 1 pilot." },
+      { id: 55, category: "Engine", stem: "Prolonged use of Aviation Fuel Avgas 100LL results in:", options: [
+        "Greater wear of valve seats",
+        "Greater combustion deposits inside cylinders due to higher lead content.",
+        "Avoid using this type of fuel unless strictly necessary",
+        "All above are correct"
+      ], correctIndex: 3, explanation: "All above are correct." },
+      { id: 56, category: "Limitations", stem: "Maximum baggage load is:", options: ["40 kg", "60 kg", "80 kg", "100 kg"], correctIndex: 2, explanation: "Maximum baggage load is 80 kg." },
+      { id: 57, category: "Systems", stem: "The lower pressure limit of landing gear hydraulic system is:", options: ["10 bar", "20 bar", "30 bar", "50 bar"], correctIndex: 1, explanation: "The lower pressure limit of landing gear hydraulic system is 20 bar." },
+      { id: 58, category: "Limitations", stem: "During taxi, takeoff, and landing, rear seats must be kept in the:", options: ["highest and forward position", "lowest and full aft position", "reclined position", "any position"], correctIndex: 1, explanation: "During taxi, take off and rear seats must be kept in the lowest and full aft position." },
+      { id: 59, category: "Emergencies", stem: "First action to be taken after engine failure before rotation is:", options: ["Rudder full against dead engine", "Throttle lever Both Idle", "Feather propeller", "Flaps full"], correctIndex: 1, explanation: "First action to be taken after engine failure before rotation is Throttle lever Both Idle." },
+      { id: 60, category: "Systems", stem: "The red alert on annunciation window is to indicate:", options: ["caution", "advisory", "emergency conditions.", "system on"], correctIndex: 2, explanation: "The red alert on annunciation window is to indicate emergency conditions." },
+      { id: 61, category: "Systems", stem: "Choose the correct option regarding electrical management:", options: [
+        "Switching OFF avionic LH and ADF will permit to shed non essential electrical power",
+        "The battery and a single generator are able to supply the electrical power necessary for flight, but redundancy is lost",
+        "Switching CROSS BUS OFF will further reduce alternator load; the decision mainly depends on weather conditions.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All statements are correct." },
+      { id: 62, category: "Systems", stem: "The battery can supply electrical power for at least:", options: ["15 minutes", "30 minutes", "45 minutes", "60 minutes"], correctIndex: 1, explanation: "The battery can supply electrical power for at least 30 minutes." },
+      { id: 63, category: "Emergencies", stem: "If door is open or locking device is unlocked in flight:", options: ["continue flight", "land as soon as possible", "climb to 10000 ft", "force door open"], correctIndex: 1, explanation: "If door is open or locking device is unlocked, land as soon as possible." },
+      { id: 64, category: "Emergencies", stem: "If engine’s CHT is 135°C, the steps to be taken for affected engine are:", options: [
+        "Reduce power setting to reduce CHT up to minimum practical",
+        "Land as soon as practical",
+        "Secure affected engine",
+        "All of the above"
+      ], correctIndex: 3, explanation: "All of the above actions should be applied." },
+      { id: 65, category: "Systems", stem: "Choose the correct statement regarding landing gear pump:", options: [
+        "The GEAR PUMP ON caution light turns ON when the landing gear hydraulic pump is electrically supplied.",
+        "After the landing gear retraction, if the red TRANS light turns OFF and the GEAR PUMP ON caution stays turned ON, this could indicate a gear pump relay failure to ON",
+        "The electrical gear pump, continuously supplied, causes a current absorption which does not affect the mission unless this failure is coupled with the overall electrical failure.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 66, category: "Systems", stem: "In the event of a display failure, the G950 system:", options: [
+        "Automatically switches to reversionary (backup) mode.",
+        "In backup mode, all important flight information is presented on the remaining display in the same format as in normal operating mode.",
+        "The change to backup paths is completely automated for all LRUs and no pilot action is required.",
+        "All are correct."
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 67, category: "Emergencies", stem: "The procedure for engine securing in flight is:", options: [
+        "Throttle- IDLE, Ignition- BOTH OFF, Propeller lever – FEATHER, Fuel Selector- OFF , Electrical fuel pump – OFF",
+        "Throttle- IDLE, Mixture- CUTOFF, Ignition- OFF, Propeller- FEATHER",
+        "Propeller- FEATHER, Throttle- FULL, Fuel Pump- ON",
+        "Ignition- OFF, Throttle- IDLE, Fuel Selector- CROSSFEED"
+      ], correctIndex: 0, explanation: "Throttle- IDLE, Ignition- BOTH OFF, Propeller lever – FEATHER, Fuel Selector- OFF , Electrical fuel pump – OFF." },
+      { id: 68, category: "Emergencies", stem: "In case of propeller overspeeding, apply the following procedure:", options: [
+        "Throttle lever – Reduce power to minimum practical | Propeller lever – Reduce as practical | RPM indicator – CHECK",
+        "Immediately feather propeller and switch ignition off",
+        "Pitch nose up to 150 KIAS",
+        "Turn off both generators"
+      ], correctIndex: 0, explanation: "Throttle lever – Reduce power to minimum practical, Propeller lever – Reduce as practical, RPM indicator – CHECK." },
+      { id: 69, category: "Emergencies", stem: "If it is not possible to decrease propeller rpm:", options: [
+        "Apply engine securing procedure",
+        "Land as soon as possible",
+        "Maximum propeller rpm exceedance may cause the engine components damage.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 70, category: "Emergencies", stem: "If oil temperature exceeds maximum limit and oil pressure is within limit:", options: [
+        "Reduce power setting to minimum applicable",
+        "Keep propeller speed higher than 2000 rpm",
+        "A and B are correct",
+        "Shut down engine immediately"
+      ], correctIndex: 2, explanation: "A and B are correct." },
+      { id: 71, category: "Emergencies", stem: "If engine roughness/ vibrations or erratic behavior is detected:", options: [
+        "Secure affected engine",
+        "Land as soon as possible",
+        "Apply one engine inoperative landing procedure",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 72, category: "Engine", stem: "Mark the correct statement:", options: [
+        "Excessive oil pressure drop leads to high pitch propeller configuration with propeller feathering and engine stopping",
+        "An excessive oil pressure value can be counteracted by decreasing propeller rpm",
+        "Both a and b are correct",
+        "None is correct"
+      ], correctIndex: 2, explanation: "Both a and b are correct." },
+      { id: 73, category: "V-Speeds", stem: "Emergency is carried out at:", options: ["VLE", "VNO", "VMC", "VX"], correctIndex: 2, explanation: "Emergency speed reference is VMC (62 KIAS) / VYSE (84 KIAS)." },
+      { id: 74, category: "Limitations", stem: "Mark the correct statement regarding unintentional flight into icing condition:", options: [
+        "In event of ice build-up in correspondence of wing leading edges, stall speed decreases.",
+        "Ice build-up on wing, tail fin or flight control surfaces unexpected sudden roll and/or pitch tendencies can be experienced and may lead to unusual attitude and loss of aircraft control",
+        "Do not use autopilot when icing formation is suspected or detected.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 75, category: "Airframe", stem: "Choose the correct statement:", options: [
+        "Carburetor heating selected to ON will cause engine RPM reduction of about 100 rpm causing a sensible available engine power decrease",
+        "Flap UP take off, requires a takeoff distance increased by about 20%",
+        "If the flaps control fails, consider the higher stall speed and an increased landing distance of about 25%.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 76, category: "Emergencies", stem: "During one engine inoperative procedures, it is advisable to bank the aircraft:", options: [
+        "0° (wings level)",
+        "about 5° to the side of the operating engine.",
+        "about 5° to the side of the dead engine",
+        "about 10° to the dead engine"
+      ], correctIndex: 1, explanation: "Bank about 5° to the side of the operating engine." },
+      { id: 77, category: "V-Speeds", stem: "One engine inoperative touchdown speed is:", options: ["60 KIAS", "64 KIAS", "70 KIAS", "84 KIAS"], correctIndex: 2, explanation: "One engine inoperative touchdown speed is 70 KIAS." },
+      { id: 78, category: "Emergencies", stem: "If a complete landing gear up or a nose landing gear up position is reported, touchdown should be carried out at:", options: [
+        "70 KIAS",
+        "as low as 50 KIAS with flap",
+        "84 KIAS",
+        "64 KIAS without flap"
+      ], correctIndex: 1, explanation: "Touchdown should be carried out at as low as 50 KIAS with flap." },
+      { id: 79, category: "Systems", stem: "A fully charged battery can supply electrical power for at least:", options: ["15 minutes", "20 minutes", "30 minutes.", "60 minutes"], correctIndex: 2, explanation: "A fully charged battery can supply electrical power for at least 30 minutes." },
+      { id: 80, category: "Emergencies", stem: "Unintentional spin recovery procedure is:", options: [
+        "Both engine throttles – idle",
+        "Flight controls – centralize",
+        "Rudder – fully against rotation until it stops",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 81, category: "Engine", stem: "Mark the correct statement regarding propeller governor ground check:", options: [
+        "The drop should not be above 150/200 prop rpm",
+        "Ground check of governor should be performed by slowly and gently",
+        "The purging cycle should be repeated up to 3 times",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 82, category: "V-Speeds", stem: "Rotation speed with T/O flaps (VR) is:", options: ["55 KIAS", "62 KIAS", "64 KIAS", "70 KIAS"], correctIndex: 2, explanation: "Rotation speed with T/O flaps (VR) is 64 KIAS." },
+      { id: 83, category: "V-Speeds", stem: "Best angle of climb speed (VX) is:", options: ["64 KIAS", "70 KIAS", "73 KIAS", "84 KIAS"], correctIndex: 2, explanation: "Best angle of climb speed (VX) is 73 KIAS." },
+      { id: 84, category: "V-Speeds", stem: "Manoeuvring speed (VA) is:", options: ["93 KIAS", "118 KIAS", "138 KIAS", "167 KIAS"], correctIndex: 1, explanation: "Manoeuvring speed (VA) is 118 KIAS." },
+      { id: 85, category: "V-Speeds", stem: "Never Exceed Speed (VNE) is:", options: ["150 KIAS", "167 KIAS", "185 KIAS", "190 KIAS"], correctIndex: 1, explanation: "Never Exceed Speed (VNE) is 167 KIAS (or 171 KIAS)." },
+      { id: 86, category: "V-Speeds", stem: "Recommended safe simulated OEI speed (VSSE) is:", options: ["62 KIAS", "64 KIAS", "70 KIAS", "84 KIAS"], correctIndex: 2, explanation: "Recommended safe simulated OEI speed (VSSE) is 70 KIAS." },
+      { id: 87, category: "Engine", stem: "For cold engine starting:", options: [
+        "Throttle Idle (fully closed)",
+        "Chokes fully opened",
+        "Soon after starting, advance the throttle 800 rpm and slowly close the choke. Keep engine at 900 rpm for warm up period.",
+        "All are correct."
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 88, category: "Engine", stem: "For flooded engine starting:", options: [
+        "Keep chokes closed",
+        "Open throttle full and start the engine",
+        "Then quickly reduce throttle to idle.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 89, category: "Engine", stem: "Governor check is carried out at:", options: ["1200 rpm", "1400 rpm", "1650 rpm", "2388 rpm"], correctIndex: 2, explanation: "Governor check is carried out at 1650 rpm." },
+      { id: 90, category: "Limitations", stem: "Maximum All up weight (AUW) is:", options: ["1180 kg", "1200 kg", "1230 kg", "1280 kg"], correctIndex: 2, explanation: "Maximum All up weight (AUW) is 1230 kg." },
+      { id: 91, category: "Airframe", stem: "Mark the correct statement regarding towing:", options: [
+        "When the a/c is moved on the ground, the Master Switch must be turned ON until the a/c is parked",
+        "To tow the aircraft it is necessary to use a metal stiff bar connected to the nose gear.",
+        "Do not turn nose wheel above 20° either side of center; greater steering angles can damage the wheel stop.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 92, category: "Airframe", stem: "Mark the correct statement regarding parking and mooring:", options: [
+        "Do not engage the parking brakes at low ambient temperature; accumulation of moisture may cause the brakes to freeze.",
+        "In low temperatures use wheel chokes.",
+        "Mooring is strongly recommended when the wind is more than 15 knots and the a/c is completely refueled.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 93, category: "Airframe", stem: "Each wing consists of a central light alloy torque box which carries all the wing loads of:", options: ["Bending", "shear", "torque", "all"], correctIndex: 3, explanation: "Carries all wing loads: bending, shear, torque." },
+      { id: 94, category: "Airframe", stem: "Rudder is connected to the vertical tail at:", options: ["Two hinge points", "Three hinge points", "One hinge point", "All are incorrect"], correctIndex: 0, explanation: "Rudder is connected at Two hinge points." },
+      { id: 95, category: "Airframe", stem: "Aileron control is of:", options: ["Push rods", "Cables", "Mixed type with push rods and cables", "None is correct"], correctIndex: 0, explanation: "Aileron control is of Push rods." },
+      { id: 96, category: "Airframe", stem: "Left aileron has a trim tab which is:", options: ["electrically adjustable in flight", "cable operated", "adjustable on ground only", "not adjustable"], correctIndex: 2, explanation: "Left aileron has a trim tab which is adjustable on ground only." },
+      { id: 97, category: "Airframe", stem: "Regarding flaps:", options: [
+        "Are extended via a single actuator controlled by a switch on the instrument panel",
+        "Flaps act in continuous mode",
+        "The analogue indicator displays three markings related to 0°, take off (T/O), and landing (FULL) positions.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 98, category: "Systems", stem: "Aural warning is generated when:", options: [
+        "Flaps are lowered to the FULL position and the landing gear is not down locked.",
+        "Rudder is operated through a cable system",
+        "Airspeed drops below 70 KIAS in cruise",
+        "Engine oil temp exceeds 100°C"
+      ], correctIndex: 0, explanation: "Flaps are lowered to the FULL position and the landing gear is not down locked." },
+      { id: 99, category: "Engine", stem: "Cooling system is designed for:", options: [
+        "Liquid cooling of cylinder heads",
+        "Ram air cooling of cylinders",
+        "Coolant flow is forced by water pump",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 100, category: "Engine", stem: "The engine is provided:", options: [
+        "With a dry sump forced lubrication system with an oil pump with integrated pressure regulator.",
+        "A thermostatic valve regulates the oil flow to the heat exchanger (oil radiator)",
+        "On the basis of oil temperature; this allows the engine starting in cold conditions.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 101, category: "Systems", stem: "In fuel system:", options: [
+        "Left fuel selector manages the left engine feeding, allowing fuel supply from the left fuel tank or from the right one (crossfeed)",
+        "Right fuel selector manages the right engine feeding, allowing fuel supply from the right fuel tank or from the left one (crossfeed)",
+        "Each selector can be set in OFF position only pulling and simultaneously rotating the lever; this avoids an unintentional operation.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 102, category: "Engine", stem: "Use of Aviation Fuel Avgas 100 LL results in:", options: [
+        "Greater wear of valve seats",
+        "Greater combustion deposits inside cylinders due to higher lead content.",
+        "Make reference to Rotax Maintenance manual who provides dedicated checks due to the prolonged use of Avgas.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 103, category: "Systems", stem: "The landing gear retraction system:", options: [
+        "Is of electro-hydraulic type",
+        "Powered by a reversible pump which is electrically controlled by the LG control knob located on the LH instrument panel",
+        "Includes legs position micro switches which allow for detecting landing gear 'down locked' and 'up' position",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 104, category: "Systems", stem: "Normal operation provides gear extension and retraction by the means of:", options: [
+        "Hydraulic jacks",
+        "Mechanically",
+        "Electrical",
+        "all are correct"
+      ], correctIndex: 0, explanation: "Normal operation provides gear extension and retraction by the means of Hydraulic jacks." },
+      { id: 105, category: "Systems", stem: "One red light in landing gear indication system is:", options: [
+        "Transition light, turned ON during transition phase",
+        "Gear pump failure light",
+        "Emergency light",
+        "Hydraulic pressure light"
+      ], correctIndex: 0, explanation: "Transition light, turned ON during transition phase." },
+      { id: 106, category: "Systems", stem: "Three green lights in landing gear indication system indicate:", options: [
+        "Flap position",
+        "leg position light which is turned ON when the pertinent leg is extended and locked and located on the LH instrument panel",
+        "Generators status",
+        "Fuel pump status"
+      ], correctIndex: 1, explanation: "Leg position light turned ON when pertinent leg is extended and locked." },
+      { id: 107, category: "Systems", stem: "Push to test is the light for:", options: [
+        "stall warning",
+        "landing gear red and green lights operational check",
+        "engine fire alarm",
+        "pitot heater"
+      ], correctIndex: 1, explanation: "Push to test is the light for landing gear red and green lights operational check." },
+      { id: 108, category: "Systems", stem: "Mark the correct statement for cabin heat:", options: [
+        "The cabin heating system utilizes hot air coming from engines heat exchangers",
+        "Cold ram air is warmed by engine exhaust gases and then it is routed to the heating system hoses.",
+        "Left knob controls the warm air from LH engine heat exchanger, right knob controls the warm air from RH engine heat exchanger",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 109, category: "Systems", stem: "Mark the correct statement regarding doors:", options: [
+        "An electro-mechanical device locks the door latch when left engine runs",
+        "A pressure switch senses engine oil pressure and allows for electrical supply to a solenoid which engages the door lock mechanism",
+        "This prevents the latch opening when left engine runs but, if needed, the device can be also manually by-passed operating either from the door inside panel or from outside.",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct." },
+      { id: 110, category: "Systems", stem: "Primary DC power is provided by:", options: [
+        "One engine driven generator",
+        "Two engine driven generators",
+        "Three engine driven generators",
+        "Battery only"
+      ], correctIndex: 1, explanation: "Primary DC power is provided by Two engine driven generators." },
+      { id: 111, category: "Systems", stem: "Each generator is rated at:", options: [
+        "14.2 – 14.8 Vdc, 40 Amp",
+        "24-28 Vdc, 60 Amp",
+        "14.2 – 14.8 Vdc, 60 Amp",
+        "12.0 Vdc, 30 Amp"
+      ], correctIndex: 0, explanation: "Each generator is rated at 14.2 – 14.8 Vdc, 40 Amp." },
+      { id: 112, category: "Systems", stem: "Battery compartment location and External battery location is:", options: [
+        "Nose cone, right side",
+        "Fuselage tail, left side",
+        "Inside LH wing root",
+        "Under pilot seat"
+      ], correctIndex: 1, explanation: "Battery compartment location: Fuselage tail, left side; External battery location: Fuselage tail, left side." },
+      { id: 113, category: "Engine", stem: "Choose the incorrect statement:", options: [
+        "The model number of the engine is 912 S3",
+        "The type of engine is four cylinder horizontally opposed",
+        "The cylinder and cylinder heads are air cooled",
+        "All are correct"
+      ], correctIndex: 2, explanation: "The cylinder and cylinder heads are air cooled is INCORRECT (cylinder heads are liquid cooled)." },
+      { id: 114, category: "Airframe", stem: "The travel limit of the trailing edge of stabilator is:", options: [
+        "Up 20° Down 17°",
+        "Up 4° Down 15°",
+        "Up 2° Down 19°",
+        "Up 20° Down 20°"
+      ], correctIndex: 1, explanation: "The travel limit of the trailing edge of stabilator is Up 4° Down 15°." },
+      { id: 115, category: "Engine", stem: "Choose the incorrect statement regarding propeller:", options: [
+        "The diameter of propeller is 1780 mm",
+        "It has three blades made of wood/composite with aluminum hub",
+        "It is hydraulically controlled variable pitch propeller",
+        "The manufacturer of propeller is MT propeller"
+      ], correctIndex: 1, explanation: "It has three blades is INCORRECT (it has 2 wood/composite blades)." },
+      { id: 116, category: "Systems", stem: "The approved type of fuel for Tecnam P2006T is:", options: [
+        "MOGAS ASTM D4814",
+        "MOGAS EN228 Super/ Super plus",
+        "AVGAS 100LL (ASTM D910)",
+        "All of the above"
+      ], correctIndex: 3, explanation: "All of the above fuels are approved." },
+      { id: 117, category: "V-Speeds", stem: "VYSE refers to:", options: [
+        "Single engine control speed",
+        "Minimum control speed",
+        "Best Angle of Climb speed in case of one engine inoperative",
+        "Best Rate of Climb speed in case of one engine inoperative"
+      ], correctIndex: 3, explanation: "VYSE refers to Best Rate of Climb speed in case of one engine inoperative (84 KIAS)." },
+      { id: 118, category: "Limitations", stem: "TOD is:", options: [
+        "Is the distance measured from actual start to wheel lift off point",
+        "Is the distance measured from start to 15m obstacle clearance",
+        "Is the distance measured from lift off to 15m obstacle clearance",
+        "None of the above"
+      ], correctIndex: 1, explanation: "TOD is the distance measured from start to 15m obstacle clearance." },
+      { id: 119, category: "V-Speeds", stem: "Which corresponds to VNO, VLE, and VMC (in KIAS)?", options: [
+        "167 135 93",
+        "135 118 93",
+        "135 93 62",
+        "135 118 62"
+      ], correctIndex: 2, explanation: "VNO = 135 KIAS, VLE = 93 KIAS, VMC = 62 KIAS." },
+      { id: 120, category: "V-Speeds", stem: "Maximum full flaps extended speed is:", options: ["62 KIAS", "93 KIAS", "119 KIAS", "118 KIAS"], correctIndex: 1, explanation: "Maximum full flaps extended speed is 93 KIAS." },
+      { id: 121, category: "V-Speeds", stem: "The significance of blue line in ASI is:", options: [
+        "Minimum Control Speed with one engine inoperative",
+        "Best AOC Speed with one engine inoperative",
+        "Best ROC Speed with one engine inoperative",
+        "Rotation Speed"
+      ], correctIndex: 2, explanation: "Blue line in ASI is Best ROC Speed with one engine inoperative (VYSE = 84 KIAS)." },
+      { id: 122, category: "Engine", stem: "Mark the correct one:", options: [
+        "Maximum CHT is 135 F",
+        "Normal range for oil pressure is 29-73 PSI",
+        "Maximum oil pressure is 107 PSI",
+        "None is correct"
+      ], correctIndex: 1, explanation: "Normal range for oil pressure is 29-73 PSI (2 to 5 bar). Max CHT is 135°C." },
+      { id: 123, category: "Limitations", stem: "Rear seat must be kept in _______ and _______ position during taxi, take off, landing and emergency landing:", options: [
+        "Lowest and full aft",
+        "Lowest and full forward",
+        "Highest and full forward",
+        "Highest and full aft"
+      ], correctIndex: 0, explanation: "Rear seat must be kept in Lowest and full aft position." },
+      { id: 124, category: "Systems", stem: "Regarding landing gear hydraulic low pressure limit:", options: [
+        "The low pressure limit for landing gear hydraulic system is 20 bar.",
+        "As in (a) and if during preflight inspection the value is below 20 bar, the system must be recharged by means of override button",
+        "As in (a) and if during preflight inspection the value is below 20 bar, the pilot should wait for the system to come within limit for one minute.",
+        "None of the above"
+      ], correctIndex: 1, explanation: "Low pressure limit is 20 bar; if below 20 bar during preflight, recharge by means of override button." },
+      { id: 125, category: "Emergencies", stem: "To by pass the door locking system for emergency exit:", options: [
+        "Push and hold red tab down",
+        "Pull and hold red tab down",
+        "As in (a) and open door with handle",
+        "As in (b) and open door with handle"
+      ], correctIndex: 3, explanation: "As in (b) [Pull and hold red tab down] and open door with handle." },
+      { id: 126, category: "Emergencies", stem: "For main door exit:", options: [
+        "Verify propeller stopped before opening door",
+        "Exit towards back of aircraft",
+        "Exit towards front of aircraft",
+        "Both a and b"
+      ], correctIndex: 3, explanation: "Both a and b: verify propeller stopped before opening door and exit towards back of aircraft." },
+      { id: 127, category: "Systems", stem: "The color of lights on annuciator panel indicates:", options: [
+        "Green to indicate that pertinent device is turned on",
+        "Amber to indicate on hazard situation which have to be considered and which requires a proper crew action",
+        "Red to indicate emergency condition",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct: Green (device on), Amber (caution/hazard), Red (emergency)." },
+      { id: 128, category: "Emergencies", stem: "The procedure for engine securing during flight is:", options: [
+        "Throttle IDLE, Ignition- Both off, Propeller- Feather, Fuel Selector – OFF, Fuel Pump – OFF",
+        "Throttle IDLE, Mixture- IDLE cut off, Ignition- OFF, Propeller- Feather, Fuel Pump OFF",
+        "Throttle IDLE, Mixture Idle cut off, Propeller- Feather, Fuel Selector OFF",
+        "Ignition OFF, Throttle FULL, Fuel Selector OFF"
+      ], correctIndex: 0, explanation: "Throttle IDLE, Ignition- Both off, Propeller- Feather, Fuel Selector – OFF, Fuel Pump – OFF." },
+      { id: 129, category: "Emergencies", stem: "In case of propeller overspeeding in flight, apply the following procedure:", options: [
+        "Throttle Lever – Reduce Power to minimum practical | Propeller Lever – Reduce as practical | RPM indicator – Check",
+        "Throttle Lever – Reduce Power to minimum practical | Propeller Lever – Feather | RPM indicator – Check",
+        "Throttle Lever – Reduce Power to idle | Propeller Lever – Feather | RPM indicator – Check",
+        "Turn off avionics"
+      ], correctIndex: 0, explanation: "Throttle Lever – Reduce Power to minimum practical, Propeller Lever – Reduce as practical, RPM indicator – Check." },
+      { id: 130, category: "Airframe", stem: "Choose the incorrect one:", options: [
+        "Flaps up take requires take off distance increased by about 20%",
+        "Carburetor heating selected ON will cause engine RPM reduction of about 100 rpm causing sensible available power decrease",
+        "If flaps control fails, consider higher stall speed and increased landing distance by about 25%",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct (all three statements A, B, and C are true statements from the POH)." },
+      { id: 131, category: "Emergencies", stem: "Choose the correct statement regarding asymmetric thrust in single engine flight:", options: [
+        "The ineffectiveness of one engine results in asymmetric traction which tends to yaw and bank the aircraft towards the inoperative engine.",
+        "In this condition, it is essential to maintain the direction of the flight compensating the lower traction and counteracting the yawing effects by means of rudder pedals and banking ~5° to the live engine",
+        "To improve directional control, it is advisable to bank the aircraft of about 10° to the side inoperative engine",
+        "Both a and b"
+      ], correctIndex: 3, explanation: "Both a and b are correct." },
+      { id: 132, category: "Engine", stem: "Which statement is correct regarding magneto check?", options: [
+        "Magneto check on this aircraft is carried out at 1650 RPM",
+        "Maximum RPM from Both to R/L should not exceed 150 RPM",
+        "The differential RPM drop between R and L should not be over 75 RPM",
+        "All are correct"
+      ], correctIndex: 3, explanation: "All are correct: check at 1650 RPM, max drop 150 RPM, max differential drop between R and L 75 RPM." }
+    ];
+
+    let currentFilteredQuestions = [...questions];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let flaggedQuestions = new Set();
+    let currentCategory = 'All';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      renderMatrix();
+      renderCurrentQuestion();
+      updateStats();
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        if (!query) {
+          filterCategory(currentCategory);
+          return;
+        }
+        currentFilteredQuestions = questions.filter(q => 
+          q.stem.toLowerCase().includes(query) || 
+          q.options.some(o => o.toLowerCase().includes(query)) ||
+          q.category.toLowerCase().includes(query) ||
+          q.explanation.toLowerCase().includes(query)
+        );
+        currentIndex = 0;
+        renderCurrentQuestion();
+        renderMatrix();
+      });
+    });
+
+    function renderCurrentQuestion() {
+      if (currentFilteredQuestions.length === 0) {
+        document.getElementById('qStem').innerText = "No questions match your search.";
+        document.getElementById('optionsContainer').innerHTML = "";
+        document.getElementById('explanationBox').className = "explanation-box";
+        return;
+      }
+
+      const q = currentFilteredQuestions[currentIndex];
+      document.getElementById('qNumber').innerText = `Question #${q.id}`;
+      document.getElementById('qCategory').innerText = `Category: ${q.category}`;
+      document.getElementById('qStem').innerText = q.stem;
+      
+      const flagBtn = document.getElementById('flagBtn');
+      if (flaggedQuestions.has(q.id)) {
+        flagBtn.classList.add('active');
+        flagBtn.innerHTML = '★ Bookmarked';
+      } else {
+        flagBtn.classList.remove('active');
+        flagBtn.innerHTML = '☆ Bookmark';
+      }
+
+      document.getElementById('progressText').innerText = `Question ${currentIndex + 1} of ${currentFilteredQuestions.length} (Total Pool: 132)`;
+      const progressPercent = ((currentIndex + 1) / currentFilteredQuestions.length) * 100;
+      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      const prefixes = ['A', 'B', 'C', 'D'];
+      const userAns = userAnswers[q.id];
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        if (userAns !== undefined) {
+          btn.classList.add('disabled');
+          if (optIdx === q.correctIndex) {
+            btn.classList.add('correct');
+          } else if (optIdx === userAns.selectedIndex) {
+            btn.classList.add('wrong');
+          }
+        } else {
+          btn.onclick = () => selectOption(q.id, optIdx);
+        }
+
+        btn.innerHTML = `<span class="opt-prefix">${prefixes[optIdx]}</span> <span>${optText}</span>`;
+        container.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('explanationBox');
+      const expIcon = document.getElementById('expIcon');
+      const expStatusText = document.getElementById('expStatusText');
+      const expContent = document.getElementById('expContent');
+
+      if (userAns !== undefined) {
+        expBox.className = userAns.isCorrect ? 'explanation-box show correct' : 'explanation-box show wrong';
+        expIcon.innerText = userAns.isCorrect ? '✓' : '✗';
+        expStatusText.innerText = userAns.isCorrect ? 'Correct Answer!' : 'Incorrect!';
+        expContent.innerHTML = `<strong>Correct Option: ${prefixes[q.correctIndex]} — ${q.options[q.correctIndex]}</strong><br><br>${q.explanation}`;
+      } else {
+        expBox.className = 'explanation-box';
+      }
+
+      document.getElementById('prevBtn').disabled = (currentIndex === 0);
+      document.getElementById('nextBtn').disabled = (currentIndex === currentFilteredQuestions.length - 1);
+    }
+
+    function selectOption(qId, selectedIndex) {
+      const q = questions.find(item => item.id === qId);
+      if (!q) return;
+
+      const isCorrect = (selectedIndex === q.correctIndex);
+      userAnswers[qId] = { selectedIndex, isCorrect };
+
+      saveProgress();
+      renderCurrentQuestion();
+      renderMatrix();
+      updateStats();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentFilteredQuestions.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+      }
+    }
+
+    function toggleFlag() {
+      const q = currentFilteredQuestions[currentIndex];
+      if (!q) return;
+
+      if (flaggedQuestions.has(q.id)) {
+        flaggedQuestions.delete(q.id);
+      } else {
+        flaggedQuestions.add(q.id);
+      }
+      saveProgress();
+      renderCurrentQuestion();
+      renderMatrix();
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+      event?.target?.classList.add('active');
+
+      if (cat === 'All') {
+        currentFilteredQuestions = [...questions];
+      } else if (cat === 'Flagged') {
+        currentFilteredQuestions = questions.filter(q => flaggedQuestions.has(q.id));
+      } else {
+        currentFilteredQuestions = questions.filter(q => q.category === cat);
+      }
+
+      currentIndex = 0;
+      renderCurrentQuestion();
+      renderMatrix();
+    }
+
+    function renderMatrix() {
+      const matrix = document.getElementById('questionMatrix');
+      matrix.innerHTML = '';
+
+      questions.forEach((q) => {
+        const btn = document.createElement('button');
+        btn.className = 'matrix-btn';
+        btn.innerText = q.id;
+
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          btn.classList.add(ans.isCorrect ? 'correct' : 'wrong');
+        }
+        if (flaggedQuestions.has(q.id)) {
+          btn.classList.add('flagged');
+        }
+
+        btn.onclick = () => {
+          const filterIdx = currentFilteredQuestions.findIndex(item => item.id === q.id);
+          if (filterIdx !== -1) {
+            currentIndex = filterIdx;
+          } else {
+            currentFilteredQuestions = [...questions];
+            currentCategory = 'All';
+            currentIndex = q.id - 1;
+          }
+          renderCurrentQuestion();
+        };
+
+        matrix.appendChild(btn);
+      });
+    }
+
+    function updateStats() {
+      const total = questions.length;
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      let correctCount = 0;
+
+      answeredKeys.forEach(k => {
+        if (userAnswers[k].isCorrect) correctCount++;
+      });
+
+      const wrongCount = answeredCount - correctCount;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      document.getElementById('totalCount').innerText = total;
+      document.getElementById('answeredCount').innerText = `${answeredCount}/${total}`;
+      document.getElementById('scoreCount').innerText = `${accuracy}% (${correctCount} correct)`;
+      document.getElementById('correctWrongText').innerText = `Correct: ${correctCount} | Incorrect: ${wrongCount}`;
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('tecnam_answers', JSON.stringify(userAnswers));
+        localStorage.setItem('tecnam_flagged', JSON.stringify(Array.from(flaggedQuestions)));
+      } catch (e) {}
+    }
+
+    function loadProgress() {
+      try {
+        const savedAns = localStorage.getItem('tecnam_answers');
+        if (savedAns) userAnswers = JSON.parse(savedAns);
+
+        const savedFlags = localStorage.getItem('tecnam_flagged');
+        if (savedFlags) flaggedQuestions = new Set(JSON.parse(savedFlags));
+      } catch (e) {}
+    }
+
+    function resetAllProgress() {
+      if (confirm("Are you sure you want to reset all your progress?")) {
+        userAnswers = {};
+        flaggedQuestions = new Set();
+        localStorage.removeItem('tecnam_answers');
+        localStorage.removeItem('tecnam_flagged');
+        currentIndex = 0;
+        renderCurrentQuestion();
+        renderMatrix();
+        updateStats();
+      }
+    }
+  </script>
+</body>
+</html>
